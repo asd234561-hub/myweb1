@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#04060d" />
+<meta name="description" content="李嘉辉 · 网络工程 · 考研复试个人主页：个人项目、算法可视化与读研规划。" />
+<title>李嘉辉 - 考研复试个人主页</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei", system-ui, sans-serif; }
+    body { background: #f5f7fa; color: #2c3e50; line-height: 1.75; }
+
+    /* ================= 顶部栏 ================= */
+    .top-bar {
+        background: #1f2d3d; display: flex; justify-content: space-between; align-items: center;
+        padding: 10px 20px; position: relative; z-index: 120;
+    }
+    .lang-bar { display: flex; gap: 4px; }
+    .lang-bar button, .edit-btn {
+        background: transparent; border: 1px solid rgba(255, 255, 255, 0.5); color: #fff;
+        padding: 4px 12px; border-radius: 4px; cursor: pointer; transition: 0.2s; font-size: 14px;
+    }
+    .lang-bar button:hover, .lang-bar button.active { background: #5dade2; border-color: #5dade2; }
+    .edit-btn { background: #e67e22; border-color: #e67e22; font-weight: bold; }
+    .edit-btn:hover { background: #d35400; }
+    .edit-btn.saving { background: #27ae60; border-color: #27ae60; }
+
+    /* ================= 页面互斥控制 ================= */
+    .page { display: none !important; }
+    .page.active { display: block !important; }
+    #home.active { display: flex !important; }
+
+    /* ================= 首页 ================= */
+    #home {
+        min-height: 85vh; align-items: center; justify-content: center;
+        background: radial-gradient(circle at 20% 20%, rgba(93, 173, 226, 0.25), transparent 40%),
+                    radial-gradient(circle at 80% 80%, rgba(52, 152, 219, 0.2), transparent 45%),
+                    linear-gradient(135deg, #2c3e50, #34495e);
+        color: #fff; padding: 40px 20px; position: relative; overflow: hidden;
+    }
+    #home::before, #home::after {
+        content: ""; position: absolute; border-radius: 50%; filter: blur(60px);
+        opacity: 0.45; animation: float 10s ease-in-out infinite;
+    }
+    #home::before { width: 300px; height: 300px; background: #5dade2; top: -80px; left: -80px; }
+    #home::after { width: 260px; height: 260px; background: #3498db; bottom: -60px; right: -60px; animation-delay: -5s; }
+    @keyframes float { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(30px, -30px) scale(1.08); } }
+
+    .home-card {
+        position: relative; z-index: 2; width: min(780px, 92%); background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 22px; padding: 40px;
+        backdrop-filter: blur(14px); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .robot-box { display: flex; align-items: center; gap: 24px; margin-bottom: 24px; }
+    .robot-avatar {
+        width: 110px; height: 110px; border-radius: 50%;
+        background: linear-gradient(145deg, #5dade2, #2c3e50);
+        border: 3px solid rgba(255, 255, 255, 0.6); position: relative; flex-shrink: 0;
+        animation: robotBounce 2.4s ease-in-out infinite; box-shadow: 0 10px 24px rgba(93, 173, 226, 0.45);
+    }
+    .robot-avatar::before, .robot-avatar::after {
+        content: ""; position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #fff; top: 42px;
+    }
+    .robot-avatar::before { left: 26px; box-shadow: 22px 0 0 #fff; animation: blink 4s infinite; }
+    .robot-avatar::after { right: 26px; opacity: 0; }
+    @keyframes blink { 0%, 92%, 100% { opacity: 1; } 95% { opacity: 0.2; } }
+    @keyframes robotBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+    .robot-info h2 { font-size: 28px; margin-bottom: 6px; letter-spacing: 2px; }
+    .robot-info p { font-size: 17px; opacity: 0.85; }
+    .chat-bubble {
+        background: #fff; color: #2c3e50; border-radius: 18px; padding: 22px 24px; min-height: 110px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18); position: relative;
+    }
+    .chat-bubble::before { content: ""; position: absolute; top: -14px; left: 30px; border: 8px solid transparent; border-bottom-color: #fff; }
+    .chat-label { font-size: 13px; color: #3498db; font-weight: 700; margin-bottom: 8px; letter-spacing: 1px; }
+    #introText {
+        font-size: 26px; font-weight: bold; line-height: 1.6; letter-spacing: 2px;
+        background: linear-gradient(45deg, #3498db, #9b59b6, #e74c3c);
+        -webkit-background-clip: text; background-clip: text;
+        color: transparent; -webkit-text-fill-color: transparent; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .cursor { display: inline-block; width: 10px; height: 26px; background: #3498db; margin-left: 4px; vertical-align: middle; animation: blink 1s infinite; }
+    .tip { margin-top: 16px; font-size: 14px; opacity: 0.75; }
+    .tab-group { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .tab-group button {
+        background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.35);
+        padding: 10px 16px; border-radius: 10px; cursor: pointer; transition: 0.2s; font-size: 15px;
+    }
+    .tab-group button:hover, .tab-group button.active { background: #5dade2; border-color: #5dade2; }
+
+    /* ================= 通用详情页外框 ================= */
+    .detail-page { min-height: 90vh; padding: 40px 20px; }
+    .container { max-width: 920px; margin: 0 auto; }
+    .card { background: #ffffff; border-radius: 14px; padding: 30px 34px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07); }
+    .card h2 { color: #2c3e50; border-left: 5px solid #3498db; padding-left: 14px; margin-bottom: 18px; font-size: 23px; }
+    .back-home { margin-bottom: 20px; padding: 8px 16px; background: #3498db; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 15px; }
+    .info-item { display: flex; padding: 9px 0; font-size: 17px; align-items: center; }
+    .info-item strong { min-width: 140px; color: #34495e; }
+    .plan-text { font-size: 17px; text-align: justify; }
+
+    /* 抖音页面 */
+    .douyin-wrap { text-align: center; padding: 40px 10px; }
+    .douyin-btn { background: #000; color: #fff; border: none; padding: 16px 32px; border-radius: 10px; font-size: 18px; cursor: pointer; transition: 0.2s; margin-top: 24px; }
+    .douyin-desc { margin-top: 20px; color: #666; }
+    footer { text-align: center; padding: 30px; color: #7f8c8d; font-size: 15px; }
+
+    /* ================= 编辑模式样式 ================= */
+    .edit-mode-active [contenteditable="true"], .edit-mode-active #dyUrlInput {
+        border: 2px dashed #e67e22 !important; background-color: rgba(230, 126, 34, 0.05) !important;
+        border-radius: 4px; padding: 2px 6px; min-width: 60px; outline: none; transition: 0.2s;
+    }
+    .edit-mode-active [contenteditable="true"]:focus, .edit-mode-active #dyUrlInput:focus {
+        background-color: #fff !important; border: 2px solid #e67e22 !important; box-shadow: 0 2px 8px rgba(230,126,34,0.2);
+    }
+    #dyUrlGroup { display: none; margin-top: 20px; padding: 15px; background: #f9f9f9; border-radius: 8px; border: 1px solid #eee; }
+    .edit-mode-active #dyUrlGroup { display: block; }
+    #dyUrlInput { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 15px; }
+
+    /* ================= 个人项目（固定展示单项目 → 支持分类/算法/附件） ================= */
+    #projWrap * { box-sizing: border-box; }
+    #projWrap { max-width: 1200px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.07); }
+
+    /* 顶部工具栏 */
+    .proj-top-bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 24px; }
+    #projSearch { flex: 1; min-width: 200px; padding: 10px 14px; border: 1px solid #ccd6e0; border-radius: 8px; font-size: 15px; outline: none; }
+    #projSearch:focus { border-color: #5dade2; }
+    .proj-btn { padding: 10px 16px; border: none; border-radius: 8px; background: #5dade2; color: #fff; cursor: pointer; font-size: 15px; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px; }
+    .proj-btn:hover { background: #3498db; }
+    .proj-btn.del { background: #e74c3c; padding: 6px 12px; font-size: 14px; }
+    .proj-btn.del:hover { background: #c0392b; }
+    .proj-btn.back { background: #95a5a6; padding: 6px 12px; font-size: 14px; }
+    .proj-btn.back:hover { background: #7f8c8d; }
+    .proj-btn.run { background: #27ae60; }
+    .proj-btn.run:hover { background: #219653; }
+    .proj-btn.small { padding: 5px 10px; font-size: 13px; }
+    .proj-btn.ghost { background: transparent; border: 1px dashed #5dade2; color: #2980b9; }
+    .proj-btn.ghost:hover { background: #eaf4fc; }
+
+    /* 视图互斥 */
+    .proj-view { display: none; }
+    .proj-view.active { display: block; }
+
+    /* 索引页分类块 */
+    .index-section { margin-bottom: 30px; border: 1px solid #e4edf7; border-radius: 12px; background: #fff; overflow: hidden; }
+    .index-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; background: #f8fafc; border-bottom: 1px solid #e4edf7; cursor: pointer; user-select: none; }
+    .index-head h3 { font-size: 18px; color: #2c3e50; margin: 0; display: flex; align-items: center; gap: 8px; }
+    .index-head .actions { display: flex; gap: 8px; }
+    .index-body { padding: 16px 20px; }
+    .index-body.collapsed { display: none; }
+    
+    .proj-index-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border: 1px solid #e4edf7; border-radius: 10px; margin-bottom: 10px; background: #fff; transition: 0.2s; }
+    .proj-index-item:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-color: #bdd7ee; }
+    .proj-index-name { font-size: 16px; cursor: pointer; color: #2980b9; font-weight: 500; flex: 1; display: flex; align-items: center; gap: 8px; }
+    .proj-index-name:hover { text-decoration: underline; }
+    .proj-empty { text-align: center; color: #999; padding: 20px 0; font-size: 14px; }
+
+    /* 文件/照片展示网格 */
+    .file-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; margin-top: 12px; }
+    .file-card {
+        position: relative; border: 1px solid #e4edf7; border-radius: 8px; overflow: hidden;
+        background: #f8fafc; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        padding: 10px; text-align: center; min-height: 110px; transition: 0.2s;
+    }
+    .file-card:hover { border-color: #5dade2; box-shadow: 0 4px 12px rgba(93,173,226,0.15); }
+    .file-card img { width: 100%; height: 70px; object-fit: cover; border-radius: 4px; margin-bottom: 6px; }
+    .file-card .file-name { font-size: 13px; color: #2c3e50; word-break: break-all; width: 100%; }
+    .file-del {
+        position: absolute; top: 4px; right: 4px; background: rgba(231,76,60,0.9); color: #fff;
+        border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 12px;
+        cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: 0; transition: 0.2s;
+    }
+    .file-card:hover .file-del { opacity: 1; }
+
+    /* 详情页 */
+    .proj-detail-card { background: #fff; border-radius: 16px; padding: 22px; }
+    .proj-detail-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 12px; }
+    .proj-detail-title { font-size: 20px; font-weight: bold; padding: 6px 8px; border: 1px solid #ddd; border-radius: 6px; flex: 1; }
+    .proj-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media(max-width: 768px) { .proj-detail-grid { grid-template-columns: 1fr; } }
+
+    /* 左侧代码区 */
+    .proj-code-area textarea { width: 100%; min-height: 200px; padding: 12px; border: 1px solid #bdd7ee; border-radius: 8px; font-size: 14px; resize: vertical; outline: none; font-family: Consolas, monospace; }
+    .proj-code-area textarea:focus { border-color: #5dade2; }
+    .proj-action-bar { display: flex; gap: 10px; margin: 10px 0; flex-wrap: wrap; }
+    .proj-param-panel { border: 1px solid #dde6f0; border-radius: 10px; padding: 14px; margin: 12px 0; background: #f8fafc; }
+    .proj-param-item { margin: 8px 0; }
+    .proj-param-item label { display: block; margin-bottom: 4px; font-weight: 500; }
+    .proj-param-item input { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
+
+    /* C代码区 */
+    .proj-c-code-area { margin-top: 15px; }
+    .c-code-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px; }
+    .c-code-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .c-code-scroll {
+        background: #1e1e1e; color: #d4d4d4; font-family: Consolas, "Courier New", monospace;
+        font-size: 14px; line-height: 1.6; border: 1px solid #333; border-radius: 8px;
+        max-height: 380px; overflow: auto; padding: 10px 0;
+    }
+    .c-code-scroll.full { max-height: none; height: 100%; border-radius: 0; }
+    .c-line { display: flex; padding: 2px 0; white-space: pre; border-left: 3px solid transparent; }
+    .c-line:hover { background: rgba(255,255,255,0.05); }
+    .c-line.active { background: rgba(39,174,96,0.28); border-left-color: #27ae60; }
+    .c-ln { width: 40px; flex-shrink: 0; text-align: right; color: #666; padding-right: 12px; user-select: none; }
+    .c-txt { flex: 1; padding-right: 16px; }
+
+    /* 全屏放大 */
+    .code-zoom-overlay { position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,0.85); display: none; }
+    .code-zoom-overlay.show { display: block; }
+    .code-zoom-panel { width: 100%; height: 100%; display: flex; flex-direction: column; }
+    .code-zoom-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 18px; color: #fff; flex-wrap: wrap; }
+    .code-zoom-head h4 { font-size: 18px; }
+    .zoom-body { flex: 1; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+    .zoom-code-col { overflow: auto; background: #1e1e1e; }
+    .zoom-vis-col { background: #fff; overflow: hidden; }
+    .zoom-vis-col iframe { width: 100%; height: 100%; border: none; }
+    @media(max-width: 768px) { .zoom-body { grid-template-columns: 1fr; } .zoom-vis-col { height: 45%; } }
+    .code-zoom-close { background: #e74c3c; color: #fff; border: none; border-radius: 6px; padding: 6px 14px; cursor: pointer; font-size: 14px; }
+
+    /* 右侧可视化 */
+    .proj-visual-area { display: flex; flex-direction: column; }
+    .proj-result-box {
+        flex: 1; border: 1px solid #d1e7dd; background: #f0fdf4; border-radius: 8px;
+        min-height: 550px; position: relative; overflow: hidden; display: flex; flex-direction: column;
+    }
+    #resultPlaceholder {
+        position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+        display: flex; align-items: center; justify-content: center;
+        color: #666; font-size: 15px; padding: 20px; text-align: center;
+    }
+    #visualizerFrame { width: 100%; height: 100%; border: none; display: none; background: #fff; }
+
+    /* 思考动画 */
+    .thinking-wrap { text-align: center; }
+    .thinking-dot {
+        display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #2980b9;
+        margin: 0 5px; animation: dotBounce 1.4s infinite ease-in-out both;
+    }
+    .thinking-dot:nth-child(1) { animation-delay: -0.32s; }
+    .thinking-dot:nth-child(2) { animation-delay: -0.16s; }
+    .thinking-dot:nth-child(3) { animation-delay: 0s; }
+    @keyframes dotBounce { 0%, 80%, 100% { transform: scale(0); opacity: 0.3; } 40% { transform: scale(1); opacity: 1; } }
+    .thinking-text { margin-top: 16px; color: #555; font-size: 16px; }
+
+    /* ==================================================================
+       视觉升级 · 深空极光
+       ================================================================== */
+    html { background: #04060d; }
+    body { background: transparent; }
+    .bg-stage {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        z-index: -1; overflow: hidden; pointer-events: none;
+        background: radial-gradient(circle at 50% 42%, #0a1430 0%, #05070f 58%, #02040a 100%);
+    }
+    .bg-parallax { position: absolute; top: -4%; left: -4%; width: 108%; height: 108%; will-change: transform; }
+    .bg-image {
+        position: absolute; inset: 0;
+        background: url("./img/bg-aurora.jpg") center center / cover no-repeat;
+        opacity: .92; animation: bgDrift 60s ease-in-out infinite alternate; will-change: transform;
+    }
+    @keyframes bgDrift { from { transform: scale(1.02) translate3d(-1.2%, -1%, 0); } to { transform: scale(1.14) translate3d(1.6%, 1.4%, 0); } }
+    .bg-aurora { position: absolute; border-radius: 50%; filter: blur(70px); mix-blend-mode: screen; opacity: .5; will-change: transform; }
+    .bg-aurora.a1 { width: 52vmax; height: 52vmax; left: -12vmax; top: -14vmax; background: radial-gradient(circle, rgba(0,170,255,.55) 0%, rgba(0,90,255,.18) 45%, transparent 70%); animation: auroraA 26s ease-in-out infinite; }
+    .bg-aurora.a2 { width: 46vmax; height: 46vmax; right: -10vmax; top: -6vmax; background: radial-gradient(circle, rgba(139,92,246,.55) 0%, rgba(76,29,149,.18) 45%, transparent 70%); animation: auroraB 32s ease-in-out infinite; }
+    .bg-aurora.a3 { width: 40vmax; height: 40vmax; left: 28%; bottom: -22vmax; background: radial-gradient(circle, rgba(0,229,255,.35) 0%, rgba(0,120,180,.12) 45%, transparent 70%); animation: auroraC 38s ease-in-out infinite; }
+    @keyframes auroraA { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(8vmax, 4vmax, 0) scale(1.15); } }
+    @keyframes auroraB { 0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); } 50% { transform: translate3d(-7vmax, 5vmax, 0) scale(.92); } }
+    @keyframes auroraC { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(4vmax, -5vmax, 0) scale(1.2); } }
+    .bg-grid {
+        position: absolute; inset: 0;
+        background-image: linear-gradient(rgba(120,190,255,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(120,190,255,.055) 1px, transparent 1px);
+        background-size: 64px 64px;
+        -webkit-mask-image: radial-gradient(circle at 50% 35%, #000 0%, transparent 72%);
+                mask-image: radial-gradient(circle at 50% 35%, #000 0%, transparent 72%);
+        animation: gridFlow 60s linear infinite;
+    }
+    @keyframes gridFlow { from { background-position: 0 0, 0 0; } to { background-position: 0 64px, 64px 0; } }
+    #bgCanvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .8; }
+    .bg-vignette {
+        position: absolute; inset: 0;
+        background: radial-gradient(circle at 50% 45%, transparent 34%, rgba(3,5,12,.5) 76%, rgba(3,5,12,.86) 100%),
+                    linear-gradient(180deg, rgba(3,5,12,.5) 0%, transparent 24%, transparent 76%, rgba(3,5,12,.62) 100%);
+    }
+
+    .top-bar {
+        position: sticky; top: 0; background: rgba(7, 12, 24, .55);
+        backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5);
+        border-bottom: 1px solid rgba(140, 190, 255, .12); box-shadow: 0 12px 40px rgba(0, 0, 0, .45);
+        gap: 8px; flex-wrap: wrap;
+    }
+    .lang-bar { flex-wrap: wrap; }
+    .lang-bar button:hover, .lang-bar button.active { background: linear-gradient(135deg, #3aa0e0, #7c5cff); border-color: transparent; box-shadow: 0 6px 18px rgba(70, 120, 255, .35); }
+    .detail-page { padding-top: 36px; }
+    .card, #projWrap {
+        background: rgba(255, 255, 255, .93); border: 1px solid rgba(255, 255, 255, .55);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, .5), 0 1px 0 rgba(255, 255, 255, .6) inset;
+        backdrop-filter: blur(20px) saturate(1.25); -webkit-backdrop-filter: blur(20px) saturate(1.25);
+        animation: riseIn .6s cubic-bezier(.2, .7, .2, 1) both;
+    }
+    @keyframes riseIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    #home { background: transparent; min-height: 100vh; }
+    #home::before, #home::after { display: none; }
+    .home-card {
+        background: linear-gradient(155deg, rgba(255,255,255,.17), rgba(255,255,255,.05) 52%, rgba(120,190,255,.08));
+        border: 1px solid rgba(255, 255, 255, .24);
+        box-shadow: 0 44px 110px rgba(0, 0, 0, .65), 0 1px 0 rgba(255, 255, 255, .35) inset;
+        backdrop-filter: blur(24px) saturate(1.35); -webkit-backdrop-filter: blur(24px) saturate(1.35);
+        animation: riseIn .9s cubic-bezier(.2, .7, .2, 1) both;
+    }
+    .home-card::before { content: ""; position: absolute; left: 12%; right: 12%; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(180, 220, 255, .9), transparent); }
+    .robot-avatar { box-shadow: 0 10px 24px rgba(93,173,226,.45), 0 0 0 8px rgba(120,190,255,.10); }
+    #introText { text-shadow: none; filter: drop-shadow(0 4px 16px rgba(120,190,255,.28)); }
+    .tab-group button { background: rgba(255, 255, 255, .07); border-color: rgba(160, 200, 255, .25); backdrop-filter: blur(8px); }
+    .tab-group button:hover, .tab-group button.active { background: linear-gradient(135deg, #3aa0e0, #7c5cff); border-color: transparent; transform: translateY(-2px); box-shadow: 0 12px 26px rgba(70, 120, 255, .38); }
+    .back-home { background: linear-gradient(135deg, #3aa0e0, #6f5cff); box-shadow: 0 10px 26px rgba(50, 100, 220, .35); transition: .25s; }
+    .back-home:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .proj-btn { background: linear-gradient(135deg, #4aa8e8, #5b8def); }
+    .proj-btn:hover { filter: brightness(1.06); }
+    .proj-btn.run { background: linear-gradient(135deg, #27ae60, #12b886); }
+    .proj-btn:disabled { opacity: .6; cursor: not-allowed; filter: grayscale(.2); }
+    footer { color: rgba(200, 220, 255, .55); text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
+    .code-zoom-overlay { background: rgba(4, 6, 13, .9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .code-zoom-head { border-bottom: 1px solid rgba(255, 255, 255, .08); }
+    :focus-visible { outline: 2px solid rgba(120, 190, 255, .9); outline-offset: 2px; }
+    .card ul { padding-left: 22px; }
+    .card ul li { margin-bottom: 10px; }
+    #visualizerFrame { position: absolute; top: 0; left: 0; }
+
+    @media (max-width: 640px) {
+        .bg-aurora { filter: blur(46px); opacity: .42; }
+        .bg-grid { background-size: 44px 44px; }
+        .home-card { padding: 26px 20px; }
+        .detail-page { padding: 24px 14px 40px; }
+        footer { font-size: 13px; }
+        .proj-top-bar { flex-direction: column; align-items: stretch; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .bg-image, .bg-aurora, .bg-grid, .home-card, .card, .robot-avatar { animation: none !important; }
+        .tab-group button:hover, .back-home:hover { transform: none; }
+    }
+    /* ==================================================================
+       编辑密码弹窗
+       ================================================================== */
+    body.pwd-open { overflow: hidden; }
+
+    .pwd-overlay {
+        position: fixed; inset: 0; z-index: 600;
+        display: flex; align-items: center; justify-content: center;
+        padding: 20px;
+        background: rgba(3, 5, 12, .74);
+        backdrop-filter: blur(14px) saturate(1.2);
+        -webkit-backdrop-filter: blur(14px) saturate(1.2);
+        opacity: 0; visibility: hidden;
+        transition: opacity .22s ease, visibility .22s ease;
+    }
+    .pwd-overlay.show { opacity: 1; visibility: visible; }
+
+    .pwd-dialog {
+        position: relative; overflow: hidden;
+        width: min(430px, 100%);
+        padding: 30px 28px 24px;
+        border-radius: 20px;
+        border: 1px solid rgba(150, 200, 255, .22);
+        background: linear-gradient(160deg, rgba(20, 32, 58, .98), rgba(9, 14, 28, .98));
+        box-shadow: 0 40px 100px rgba(0, 0, 0, .7), 0 1px 0 rgba(255, 255, 255, .15) inset;
+        color: #eaf3ff;
+        transform: translateY(16px) scale(.97);
+        transition: transform .24s cubic-bezier(.2, .7, .2, 1);
+    }
+    .pwd-overlay.show .pwd-dialog { transform: none; }
+    .pwd-dialog::before {
+        content: ""; position: absolute; top: 0; left: 12%; right: 12%; height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(160, 215, 255, .85), transparent);
+    }
+
+    .pwd-icon {
+        display: flex; align-items: center; justify-content: center;
+        width: 54px; height: 54px; margin-bottom: 16px;
+        border-radius: 16px; font-size: 26px;
+        background: linear-gradient(145deg, rgba(58, 160, 224, .28), rgba(124, 92, 255, .24));
+        border: 1px solid rgba(150, 200, 255, .3);
+        box-shadow: 0 10px 26px rgba(50, 100, 220, .25);
+    }
+    .pwd-title { font-size: 21px; letter-spacing: 1px; margin-bottom: 6px; }
+    .pwd-desc {
+        margin-bottom: 18px; font-size: 14px; line-height: 1.7;
+        color: rgba(205, 225, 255, .68);
+    }
+
+    .pwd-field { position: relative; }
+    #pwdInput {
+        width: 100%; padding: 13px 46px 13px 14px;
+        border-radius: 10px; border: 1px solid rgba(150, 200, 255, .25);
+        background: rgba(255, 255, 255, .06); color: #fff;
+        font-size: 16px; letter-spacing: 1px; outline: none;
+        transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+    #pwdInput::placeholder { color: rgba(200, 220, 255, .4); letter-spacing: 0; }
+    #pwdInput:focus {
+        border-color: rgba(120, 190, 255, .8);
+        box-shadow: 0 0 0 4px rgba(70, 140, 255, .15);
+        background: rgba(255, 255, 255, .09);
+    }
+    #pwdToggle {
+        position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+        padding: 6px 8px; border: 0; border-radius: 6px;
+        background: transparent; color: rgba(200, 225, 255, .7);
+        font-size: 16px; cursor: pointer; transition: .2s;
+    }
+    #pwdToggle:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+
+    .pwd-error {
+        min-height: 22px; margin: 8px 2px 2px;
+        font-size: 13px; color: #ff9c9c;
+    }
+    .pwd-actions { display: flex; gap: 10px; margin-top: 14px; }
+    .pwd-actions button {
+        flex: 1; padding: 11px 16px;
+        border: 1px solid transparent; border-radius: 10px;
+        font-size: 15px; cursor: pointer; transition: .2s;
+    }
+    .pwd-cancel {
+        background: rgba(255, 255, 255, .07);
+        border-color: rgba(150, 200, 255, .18);
+        color: rgba(220, 235, 255, .85);
+    }
+    .pwd-cancel:hover { background: rgba(255, 255, 255, .12); }
+    .pwd-submit {
+        background: linear-gradient(135deg, #3aa0e0, #7c5cff);
+        color: #fff; font-weight: 700;
+        box-shadow: 0 10px 26px rgba(70, 120, 255, .35);
+    }
+    .pwd-submit:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .pwd-submit:disabled, #pwdInput:disabled { opacity: .55; cursor: not-allowed; }
+    .pwd-hint {
+        margin-top: 14px; text-align: center;
+        font-size: 12px; letter-spacing: .5px;
+        color: rgba(190, 215, 255, .45);
+    }
+
+    .pwd-dialog.shake { animation: pwdShake .38s cubic-bezier(.36, .07, .19, .97); }
+    @keyframes pwdShake {
+        10%, 90% { transform: translateX(-2px); }
+        20%, 80% { transform: translateX(4px); }
+        30%, 50%, 70% { transform: translateX(-7px); }
+        40%, 60% { transform: translateX(7px); }
+    }
+
+    @media (max-width: 480px) {
+        .pwd-dialog { padding: 26px 20px 20px; }
+        .pwd-title { font-size: 19px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .pwd-overlay, .pwd-dialog, .pwd-dialog.shake {
+            animation: none !important; transition: none !important;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- 动态背景 -->
+<div class="bg-stage" aria-hidden="true">
+    <div class="bg-parallax"><div class="bg-image"></div></div>
+    <div class="bg-aurora a1"></div>
+    <div class="bg-aurora a2"></div>
+    <div class="bg-aurora a3"></div>
+    <div class="bg-grid"></div>
+    <canvas id="bgCanvas"></canvas>
+    <div class="bg-vignette"></div>
+</div>
+
+<!-- 顶部栏 -->
+<div class="top-bar">
+    <div class="lang-bar">
+        <button class="lang-btn active" data-lang="zh">中文</button>
+        <button class="lang-btn" data-lang="en">English</button>
+        <button class="lang-btn" data-lang="ru">Русский</button>
+        <button class="lang-btn" data-lang="ja">日本語</button>
+        <button class="lang-btn" data-lang="ko">한국어</button>
+    </div>
+    <button id="toggleEditBtn" class="edit-btn">✏️ 编辑模式</button>
+</div>
+
+<!-- 首页 -->
+<div id="home" class="page active">
+    <div class="home-card">
+        <div class="robot-box">
+            <div class="robot-avatar" aria-hidden="true"></div>
+            <div class="robot-info">
+                <h2 data-i18n="robotName">小助手</h2>
+                <p data-i18n="robotTitle">Robot Interview Assistant</p>
+            </div>
+        </div>
+
+        <div class="chat-bubble">
+            <div class="chat-label" data-i18n="chatLabel">ROBOT INTRODUCTION</div>
+            <div id="introText"></div>
+        </div>
+
+        <div class="tip" data-i18n="tip">点击下方按钮可探索更多内容。</div>
+
+        <div class="tab-group">
+            <button class="tab-btn" data-target="info" data-type="info" data-i18n="navInfo">个人信息</button>
+            <button class="tab-btn" data-target="exp" data-type="exp" data-i18n="navExp">项目竞赛</button>
+            <button class="tab-btn" data-target="proj" data-type="proj" data-i18n="navProj">我的个人项目</button>
+            <button class="tab-btn" data-target="plan" data-type="plan" data-i18n="navPlan">读研规划</button>
+            <button class="tab-btn" data-target="douyin" data-type="douyin" data-i18n="navDouyin">抖音主页</button>
+        </div>
+    </div>
+</div>
+
+<!-- 个人信息页面 -->
+<div id="info" class="page detail-page">
+    <div class="container">
+        <button class="back-home" data-i18n="back">← 返回首页</button>
+        <div class="card">
+            <h2 data-i18n="infoTitle">个人基础信息</h2>
+            <div class="info-item"><strong data-i18n="labelName">姓名：</strong><span data-i18n="valName" contenteditable="false">李嘉辉</span></div>
+            <div class="info-item"><strong data-i18n="labelMajor">本科专业：</strong><span data-i18n="valMajor" contenteditable="false">网络工程</span></div>
+            <div class="info-item"><strong data-i18n="labelSchool">报考院校：</strong><span data-i18n="valSchool" contenteditable="false">清华大学</span></div>
+            <div class="info-item"><strong data-i18n="labelEng">英语成绩：</strong><span data-i18n="valEng" contenteditable="false">600</span></div>
+        </div>
+    </div>
+</div>
+
+<!-- 项目竞赛页面 -->
+<div id="exp" class="page detail-page">
+    <div class="container">
+        <button class="back-home" data-i18n="back">← 返回首页</button>
+        <div class="card">
+            <h2 data-i18n="expTitle">项目与竞赛经历</h2>
+            <ul>
+                <li data-i18n="exp1" contenteditable="false">Web前端网页设计项目：独立完成页面布局与样式开发，掌握HTML、CSS，具备前端开发实践能力</li>
+                <li data-i18n="exp2" contenteditable="false">阅读者杯新媒体大赛：负责新媒体内容创作与展示页面设计</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- ================= 我的个人项目（唯一固定项目 → 支持分类/算法/附件） ================= -->
+<div id="proj" class="page detail-page">
+    <div class="container" style="max-width: 1200px;">
+        <button class="back-home" data-i18n="back">← 返回首页</button>
+
+        <div id="projWrap">
+            <!-- 顶部工具栏 -->
+            <div class="proj-top-bar">
+                <button id="addFolderBtn" class="proj-btn ghost">📁 新建分类</button>
+                <button id="addItemBtn" class="proj-btn" style="background:#2ecc71;">➕ 新建算法</button>
+                <input id="projSearch" placeholder="🔍 搜索分类 / 算法 / 文件名称..." />
+            </div>
+
+            <!-- 视图 1：索引页（固定展示所有分类和文件） -->
+            <div id="indexView" class="proj-view active">
+                <div id="indexListBox"></div>
+            </div>
+
+            <!-- 视图 2：算法详情页 -->
+            <div id="projDetailView" class="proj-view">
+                <div class="proj-detail-card">
+                    <div class="proj-detail-head">
+                        <button class="proj-btn back" id="backListBtn">← 返回列表</button>
+                        <input class="proj-detail-title" id="projDetailTitle" placeholder="算法名称">
+                        <button class="proj-btn del" id="delProjBtn">删除算法</button>
+                    </div>
+
+                    <div class="proj-detail-grid">
+                        <!-- 左侧：配置与代码输入区域 -->
+                        <div class="proj-code-area">
+                            <h4 style="margin-bottom:10px;">💻 伪代码 / 算法笔记</h4>
+                            <div style="margin-bottom: 10px; display: flex; gap: 10px; align-items: center;">
+                                <input type="password" id="deepseekKeyInput" placeholder="请输入 DeepSeek API Key (sk-...)" style="flex:1; padding: 8px; border: 1px solid #ccc; border-radius: 6px;">
+                                <button id="saveKeyBtn" class="proj-btn" style="padding: 8px 12px; font-size: 14px;">保存Key</button>
+                            </div>
+                            <textarea id="codeTextarea" placeholder="在此粘贴伪代码..."></textarea>
+                            <div class="proj-action-bar">
+                                <button id="generateBtn" class="proj-btn run" style="width: 100%; padding: 12px; font-size: 16px; font-weight: bold;">🚀 一键生成C代码并运行动画</button>
+                            </div>
+                            <div class="proj-param-panel" id="paramPanel" style="display:none">
+                                <h4>📝 运行参数配置</h4>
+                                <div id="paramBox"></div>
+                                <button id="reRunBtn" class="proj-btn" style="width: 100%; margin-top: 10px; background: #3498db;">更新参数重新运行动画</button>
+                            </div>
+                            <div class="proj-c-code-area" id="cCodeContainer" style="display: none;">
+                                <div class="c-code-head">
+                                    <h4>⚙️ 自动生成的 C 语言代码</h4>
+                                    <div class="c-code-actions">
+                                        <button class="proj-btn small" id="copyCBtn" style="background:#7f8c8d;">📋 复制</button>
+                                        <button class="proj-btn small" id="zoomCBtn" style="background:#8e44ad;">🔍 放大（全屏：左代码 · 右可视化）</button>
+                                    </div>
+                                </div>
+                                <div class="c-code-scroll" id="cCodeScroll"></div>
+                            </div>
+                        </div>
+
+                        <!-- 右侧：可视化展示区域 -->
+                        <div class="proj-visual-area">
+                            <h4 style="margin-bottom:10px;">✨ 算法可视化沙盒</h4>
+                            <div class="proj-result-box" id="resultBox">
+                                <div id="resultPlaceholder"></div>
+                                <iframe id="visualizerFrame" sandbox="allow-scripts" title="算法可视化沙箱"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 读研规划页面 -->
+<div id="plan" class="page detail-page">
+    <div class="container">
+        <button class="back-home" data-i18n="back">← 返回首页</button>
+        <div class="card">
+            <h2 data-i18n="planTitle">读研规划</h2>
+            <p class="plan-text" data-i18n="planTxt" contenteditable="false">希望在网络相关方向持续深耕，夯实专业理论基础，积极参与科研项目，踏实动手实践，不断提升工程能力与科研思维，严格要求自己。</p>
+        </div>
+    </div>
+</div>
+
+<!-- 抖音主页页面 -->
+<div id="douyin" class="page detail-page">
+    <div class="container">
+        <button class="back-home" data-i18n="back">← 返回首页</button>
+        <div class="card douyin-wrap">
+            <h2 data-i18n="douyinTitle">前往我的抖音主页</h2>
+            <button class="douyin-btn" id="dyGoBtn">打开抖音主页</button>
+            <div class="douyin-desc" data-i18n="douyinTip">点击按钮，直接跳转抖音网页版个人主页</div>
+            <div id="dyUrlGroup">
+                <label style="display:block; text-align:left; margin-bottom:8px; font-weight:bold; color:#d35400;">我的抖音主页链接：</label>
+                <input type="text" id="dyUrlInput" placeholder="请输入你的抖音链接，例如 https://v.douyin.com/xxxxx">
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer data-i18n="footer">© 李嘉辉 | 考研复试个人展示页</footer>
+
+<!-- 编辑密码弹窗 -->
+<div class="pwd-overlay" id="pwdOverlay" aria-hidden="true">
+    <div class="pwd-dialog" id="pwdDialog" role="dialog" aria-modal="true" aria-labelledby="pwdTitle" aria-describedby="pwdDesc">
+        <div class="pwd-icon" aria-hidden="true">🔐</div>
+        <h2 class="pwd-title" id="pwdTitle">进入编辑模式</h2>
+        <p class="pwd-desc" id="pwdDesc">此页面内容仅限本人修改，请输入编辑密码后继续。</p>
+
+        <div class="pwd-field">
+            <input type="password" id="pwdInput" placeholder="请输入编辑密码" maxlength="64"
+                   autocomplete="current-password" enterkeyhint="go" />
+            <button type="button" id="pwdToggle" aria-label="显示密码" title="显示 / 隐藏密码">👁</button>
+        </div>
+
+        <div class="pwd-error" id="pwdError" role="alert" aria-live="polite"></div>
+
+        <div class="pwd-actions">
+            <button type="button" class="pwd-cancel" id="pwdCancel">取消</button>
+            <button type="button" class="pwd-submit" id="pwdSubmit">确认进入</button>
+        </div>
+
+        <div class="pwd-hint">仅用于防止误改 · 请妥善保管密码</div>
+    </div>
+</div>
+
+<!-- 全屏放大视图 -->
+<div class="code-zoom-overlay" id="codeZoomOverlay">
+    <div class="code-zoom-panel">
+        <div class="code-zoom-head">
+            <h4>🔍 全屏：左侧 C 代码 · 右侧算法可视化</h4>
+            <div class="c-code-actions">
+                <button class="proj-btn small" id="zoomPrevBtn">⏮ 上一步</button>
+                <button class="proj-btn small" id="zoomPlayBtn" style="background:#27ae60;">▶ 自动播放</button>
+                <button class="proj-btn small" id="zoomNextBtn">⏭ 下一步</button>
+                <button class="code-zoom-close" id="closeZoomBtn">✕ 关闭全屏</button>
+            </div>
+        </div>
+        <div class="zoom-body">
+            <div class="zoom-code-col"><div class="c-code-scroll full" id="codeZoomBody"></div></div>
+            <div class="zoom-vis-col"><iframe id="zoomFrame" sandbox="allow-scripts" title="全屏算法可视化"></iframe></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==================== 1. 配置与多语言字典 ====================
+    let DY_URL = "https://www.douyin.com/";
+    const DY_URL_KEY = "my_portfolio_dy_url";
+    const PORTFOLIO_KEY = "my_portfolio_data";
+    const STORAGE_KEY = "algo_project_folder_v1";   // 新版：分类+算法+附件
+    const DEEPSEEK_KEY_STORAGE = "my_deepseek_api_key";
+    const API_URL = "https://api.deepseek.com/chat/completions";
+    const PLAY_INTERVAL = 1000;
+
+    // ==================== 编辑模式密码 ====================
+    // 修改这里即可更换密码（纯前端校验，可防止他人误改，但不能防住查看源码的人）
+    const EDIT_PASSWORD = "lijiahui2026";
+    const PWD_MAX_ATTEMPTS = 5;          // 连续输错几次后锁定
+    const PWD_LOCK_MS = 30 * 1000;       // 锁定时长：30 秒
+
+    const LANG_DICT = {
+        zh: { navInfo: "个人信息", navExp: "项目竞赛", navProj: "我的个人项目", navPlan: "读研规划", navDouyin:"抖音主页", back:"← 返回首页", robotName: "小助手", robotTitle: "Robot Interview Assistant", chatLabel: "小助手自我介绍", tip: "点击下方按钮可探索更多内容。", infoTitle: "个人基础信息", labelName: "姓名：", labelMajor: "本科专业：", labelSchool: "报考院校：", labelEng: "英语成绩：", valName: "李嘉辉", valMajor: "网络工程", valSchool: "清华大学", valEng: "600", expTitle: "项目与竞赛经历", exp1: "Web前端网页设计项目：独立完成页面布局与样式开发，掌握HTML、CSS，具备前端开发实践能力", exp2: "阅读者杯新媒体大赛：负责新媒体内容创作与展示页面设计", planTitle: "读研规划", planTxt: "希望在网络相关方向持续深耕，夯实专业理论基础，积极参与科研项目，踏实动手实践，不断提升工程能力与科研思维，严格要求自己。", footer: "© 李嘉辉 | 考研复试个人展示页", intro_info: "大家好！欢迎来到我的网页", intro_exp: "大家好！欢迎来到我的网页", intro_proj: "大家好！欢迎来到我的网页", intro_plan: "大家好！欢迎来到我的网页", intro_douyin: "大家好！欢迎来到我的网页", douyinTitle:"前往我的抖音主页", douyinTip:"点击按钮，直接跳转抖音网页版个人主页" },
+        en: { navInfo: "Info", navExp: "Projects & Competitions", navProj: "My Projects", navPlan: "Postgraduate Plan", navDouyin:"Douyin", back:"← Back", robotName: "Little Assistant", robotTitle: "Robot Interview Assistant", chatLabel: "Assistant Introduction", tip: "Click the buttons below to explore more.", infoTitle: "Basic Information", labelName: "Name: ", labelMajor: "Major: ", labelSchool: "Target University: ", labelEng: "English Score: ", valName: "Li Jiahui", valMajor: "Network Engineering", valSchool: "Tsinghua University", valEng: "600", expTitle: "Projects & Competitions", exp1: "Web Frontend Design Project: Completed layout and styling, familiar with HTML and CSS.", exp2: "Reader Cup New Media Contest: Responsible for content creation and page design.", planTitle: "Postgraduate Study Plan", planTxt: "I want to deepen my knowledge in network engineering, strengthen theoretical foundations, take part in research, improve practical and research abilities.", footer: "© Li Jiahui | Portfolio for Interview", intro_info: "Hello everyone! Welcome to my webpage", intro_exp: "Hello everyone! Welcome to my webpage", intro_proj: "Hello everyone! Welcome to my webpage", intro_plan: "Hello everyone! Welcome to my webpage", intro_douyin: "Hello everyone! Welcome to my webpage", douyinTitle:"Go to My Douyin", douyinTip:"Click to open my Douyin homepage" },
+        ru: { navInfo: "Обо мне", navExp: "Проекты и конкурсы", navProj: "Мои проекты", navPlan: "Планы в магистратуре", navDouyin:"Douyin", back:"← На главную", robotName: "Помощник", robotTitle: "Robot Interview Assistant", chatLabel: "ПРЕДСТАВЛЕНИЕ ПОМОЩНИКА", tip: "Нажмите кнопки ниже, чтобы узнать больше.", infoTitle: "Основная информация", labelName: "Имя: ", labelMajor: "Специальность: ", labelSchool: "Целевой вуз: ", labelEng: "Балл по английскому: ", valName: "Ли Цзяхуэй", valMajor: "Сетевая инженерия", valSchool: "Университет Цинхуа", valEng: "600", expTitle: "Проекты и конкурсы", exp1: "Проект по веб-дизайну: самостоятельно выполнил вёрстку и оформление страниц, владею HTML и CSS.", exp2: "Конкурс новых медиа «Кубок читателя»: отвечал за создание контента и дизайн страницы.", planTitle: "План обучения в магистратуре", planTxt: "Хочу углублённо заниматься сетевыми технологиями, укрепить теоретическую базу, участвовать в научных проектах, развивать инженерные и исследовательские навыки.", footer: "© Ли Цзяхуэй | Портфолио для собеседования", intro_info: "Всем привет! Добро пожаловать на мою страницу", intro_exp: "Всем привет! Добро пожаловать на мою страницу", intro_proj: "Всем привет! Добро пожаловать на мою страницу", intro_plan: "Всем привет! Добро пожаловать на мою страницу", intro_douyin: "Всем привет! Добро пожаловать на мою страницу", douyinTitle:"Перейти на мою страницу в Douyin", douyinTip:"Нажмите кнопку, чтобы открыть мою страницу в Douyin" },
+        ja: { navInfo: "基本情報", navExp: "プロジェクト・コンテスト", navProj: "個人プロジェクト", navPlan: "大学院の計画", navDouyin:"Douyin", back:"← ホームに戻る", robotName: "アシスタント", robotTitle: "Robot Interview Assistant", chatLabel: "アシスタントの自己紹介", tip: "下のボタンをクリックすると、さらに詳しい内容をご覧いただけます。", infoTitle: "基本情報", labelName: "氏名：", labelMajor: "学部専攻：", labelSchool: "志望校：", labelEng: "英語スコア：", valName: "李嘉輝", valMajor: "ネットワーク工学", valSchool: "清華大学", valEng: "600", expTitle: "プロジェクト・コンテスト", exp1: "Webフロントエンドデザインプロジェクト：レイアウトとスタイルを独力で実装し、HTML・CSSを習得してフロントエンド開発の実践力を身につけました。", exp2: "読者杯ニューメディアコンテスト：コンテンツ制作と紹介ページのデザインを担当しました。", planTitle: "大学院での学習計画", planTxt: "ネットワーク分野をさらに深く学び、専門理論の基礎を固め、研究プロジェクトに積極的に参加し、実践を通じてエンジニアリング能力と研究的思考を高めていきます。", footer: "© 李嘉輝 | 大学院入試面接用ポートフォリオ", intro_info: "皆さん、こんにちは！私のページへようこそ", intro_exp: "皆さん、こんにちは！私のページへようこそ", intro_proj: "皆さん、こんにちは！私のページへようこそ", intro_plan: "皆さん、こんにちは！私のページへようこそ", intro_douyin: "皆さん、こんにちは！私のページへようこそ", douyinTitle:"私のDouyinページへ", douyinTip:"ボタンをクリックすると、Douyinの個人ページが開きます" },
+        ko: { navInfo: "기본 정보", navExp: "프로젝트·공모전", navProj: "개인 프로젝트", navPlan: "대학원 계획", navDouyin:"Douyin", back:"← 홈으로", robotName: "어시스턴트", robotTitle: "Robot Interview Assistant", chatLabel: "어시스턴트 자기소개", tip: "아래 버튼을 클릭하면 더 많은 내용을 볼 수 있습니다.", infoTitle: "기본 정보", labelName: "이름: ", labelMajor: "학부 전공: ", labelSchool: "지원 대학: ", labelEng: "영어 점수: ", valName: "리자후이", valMajor: "네트워크 공학", valSchool: "칭화대학교", valEng: "600", expTitle: "프로젝트 및 공모전", exp1: "웹 프론트엔드 디자인 프로젝트: 레이아웃과 스타일을 직접 구현했고 HTML·CSS를 익혀 프론트엔드 개발 실무 능력을 갖추었습니다.", exp2: "독자컵 뉴미디어 공모전: 콘텐츠 제작과 소개 페이지 디자인을 담당했습니다.", planTitle: "대학원 학습 계획", planTxt: "네트워크 분야를 깊이 있게 연구하고 전문 이론 기반을 다지며, 연구 프로젝트에 적극 참여해 실습을 통해 엔지니어링 능력과 연구 사고를 키우겠습니다.", footer: "© 리자후이 | 대학원 면접용 포트폴리오", intro_info: "안녕하세요! 제 페이지에 오신 것을 환영합니다", intro_exp: "안녕하세요! 제 페이지에 오신 것을 환영합니다", intro_proj: "안녕하세요! 제 페이지에 오신 것을 환영합니다", intro_plan: "안녕하세요! 제 페이지에 오신 것을 환영합니다", intro_douyin: "안녕하세요! 제 페이지에 오신 것을 환영합니다", douyinTitle:"내 Douyin 페이지로 이동", douyinTip:"버튼을 클릭하면 Douyin 개인 페이지가 열립니다" }
+    };
+    const i18n = LANG_DICT;
+    const DEFAULT_LANG = "zh";
+
+    // ==================== 2. 公共变量与初始化 ====================
+    let currentLang = "zh";
+    let introTimer = null;
+    let introIndex = 0;
+    let introText = "";
+    let currentType = "info";
+    let isEditMode = false;
+
+    // 数据结构：[{ id: 'folder_...', name: '数据结构算法', algos: [{...}], files: [{ id, name, data }] }]
+    let folders = readStoredFolders();
+    let currentProjId = null;
+    let currentFolderId = null;
+    let paramSchema = [];
+
+    const introTextEl = document.getElementById("introText");
+    const toggleEditBtn = document.getElementById("toggleEditBtn");
+    // 编辑密码弹窗元素
+    const pwdOverlay = document.getElementById("pwdOverlay");
+    const pwdDialog = document.getElementById("pwdDialog");
+    const pwdInput = document.getElementById("pwdInput");
+    const pwdError = document.getElementById("pwdError");
+    const pwdSubmit = document.getElementById("pwdSubmit");
+    const pwdCancel = document.getElementById("pwdCancel");
+    const pwdToggle = document.getElementById("pwdToggle");
+
+    const pages = document.querySelectorAll(".page");
+    const langBtns = document.querySelectorAll(".lang-btn");
+    const tabBtns = document.querySelectorAll(".tab-btn");
+
+    // ==================== 3. 公共页面逻辑 ====================
+    function loadSavedData() {
+        const saved = localStorage.getItem(PORTFOLIO_KEY);
+        if (saved) {
+            try { const customI18n = JSON.parse(saved); for (let lang in customI18n) { if (i18n[lang]) Object.assign(i18n[lang], customI18n[lang]); } } catch(e) { console.error(e); }
+        }
+        const savedDy = localStorage.getItem(DY_URL_KEY);
+        if (savedDy) DY_URL = savedDy;
+        document.getElementById("dyUrlInput").value = DY_URL;
+        const savedKey = localStorage.getItem(DEEPSEEK_KEY_STORAGE);
+        if(savedKey) document.getElementById("deepseekKeyInput").value = savedKey;
+    }
+
+    // ---------- 3.1 编辑密码校验 ----------
+    let pwdAttempts = 0;
+    let pwdLockedUntil = 0;
+    let pwdLockTimer = null;
+    let pwdLastFocus = null;
+
+    function getPwdLockRemain() {
+        return Math.max(0, pwdLockedUntil - Date.now());
+    }
+
+    function refreshPwdLock() {
+        const remain = getPwdLockRemain();
+        if (remain > 0) {
+            pwdInput.disabled = true;
+            pwdSubmit.disabled = true;
+            pwdError.dataset.locked = "1";
+            pwdError.textContent = `尝试次数过多，请 ${Math.ceil(remain / 1000)} 秒后再试。`;
+            if (!pwdLockTimer) {
+                pwdLockTimer = setInterval(() => {
+                    if (getPwdLockRemain() <= 0) {
+                        clearInterval(pwdLockTimer);
+                        pwdLockTimer = null;
+                        pwdError.dataset.locked = "0";
+                        pwdError.textContent = "";
+                        pwdInput.disabled = false;
+                        pwdSubmit.disabled = false;
+                        pwdInput.focus();
+                    } else {
+                        pwdError.textContent = `尝试次数过多，请 ${Math.ceil(getPwdLockRemain() / 1000)} 秒后再试。`;
+                    }
+                }, 250);
+            }
+        } else {
+            pwdInput.disabled = false;
+            pwdSubmit.disabled = false;
+            if (pwdError.dataset.locked === "1") {
+                pwdError.dataset.locked = "0";
+                pwdError.textContent = "";
+            }
+        }
+    }
+
+    function openPwdDialog() {
+        if (isEditMode) return;
+        pwdLastFocus = document.activeElement;
+        pwdInput.value = "";
+        pwdInput.type = "password";
+        pwdToggle.textContent = "👁";
+        pwdToggle.setAttribute("aria-label", "显示密码");
+        pwdDialog.classList.remove("shake");
+        pwdError.textContent = "";
+        pwdError.dataset.locked = "0";
+
+        pwdOverlay.classList.add("show");
+        pwdOverlay.setAttribute("aria-hidden", "false");
+        document.body.classList.add("pwd-open");
+
+        refreshPwdLock();
+        setTimeout(() => {
+            if (!pwdInput.disabled) pwdInput.focus();
+            else pwdCancel.focus();
+        }, 80);
+    }
+
+    function closePwdDialog(restoreFocus = true) {
+        pwdOverlay.classList.remove("show");
+        pwdOverlay.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("pwd-open");
+        pwdDialog.classList.remove("shake");
+
+        pwdInput.value = "";
+        pwdInput.type = "password";
+        pwdToggle.textContent = "👁";
+        pwdToggle.setAttribute("aria-label", "显示密码");
+        pwdError.textContent = "";
+        pwdError.dataset.locked = "0";
+
+        if (pwdLockTimer) {
+            clearInterval(pwdLockTimer);
+            pwdLockTimer = null;
+        }
+
+        if (restoreFocus && pwdLastFocus && typeof pwdLastFocus.focus === "function") {
+            pwdLastFocus.focus();
+        }
+    }
+
+    function submitPwd() {
+        if (pwdInput.disabled) return;
+
+        const value = pwdInput.value;
+        if (!value) {
+            pwdError.textContent = "请输入编辑密码后再确认。";
+            pwdInput.focus();
+            return;
+        }
+
+        if (value === EDIT_PASSWORD) {
+            pwdAttempts = 0;
+            pwdLockedUntil = 0;
+            closePwdDialog(true);
+            enableEditMode();
+            return;
+        }
+
+        pwdAttempts++;
+        pwdInput.value = "";
+        pwdInput.focus();
+
+        pwdDialog.classList.remove("shake");
+        void pwdDialog.offsetWidth;
+        pwdDialog.classList.add("shake");
+
+        if (pwdAttempts >= PWD_MAX_ATTEMPTS) {
+            pwdAttempts = 0;
+            pwdLockedUntil = Date.now() + PWD_LOCK_MS;
+            pwdError.dataset.locked = "1";
+            refreshPwdLock();
+        } else {
+            pwdError.textContent = `密码错误，还可尝试 ${PWD_MAX_ATTEMPTS - pwdAttempts} 次。`;
+        }
+    }
+
+    pwdSubmit.addEventListener("click", submitPwd);
+    pwdCancel.addEventListener("click", () => closePwdDialog(true));
+
+    pwdToggle.addEventListener("click", () => {
+        const show = pwdInput.type === "password";
+        pwdInput.type = show ? "text" : "password";
+        pwdToggle.textContent = show ? "🙈" : "👁";
+        pwdToggle.setAttribute("aria-label", show ? "隐藏密码" : "显示密码");
+        pwdInput.focus();
+    });
+
+    pwdInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            submitPwd();
+        }
+    });
+
+    pwdOverlay.addEventListener("click", (e) => {
+        if (e.target === pwdOverlay) closePwdDialog(true);
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (!pwdOverlay.classList.contains("show")) return;
+
+        if (e.key === "Escape") {
+            e.preventDefault();
+            closePwdDialog(true);
+            return;
+        }
+
+        if (e.key !== "Tab") return;
+        const focusables = [pwdInput, pwdToggle, pwdCancel, pwdSubmit].filter(el => !el.disabled);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+        }
+    });
+
+    function enableEditMode() {
+        isEditMode = true;
+        document.body.classList.add("edit-mode-active");
+        toggleEditBtn.innerHTML = "💾 保存更改";
+        toggleEditBtn.classList.add("saving");
+        document.querySelectorAll('[contenteditable="false"]').forEach(el => el.setAttribute("contenteditable", "true"));
+        toggleEditBtn.focus();
+    }
+
+    function saveAndDisableEditMode() {
+        const currentData = {};
+        for (let lang in i18n) { currentData[lang] = {}; ['valName', 'valMajor', 'valSchool', 'valEng', 'exp1', 'exp2', 'planTxt'].forEach(key => currentData[lang][key] = i18n[lang][key]); }
+        const newDyUrl = normalizeUrl(document.getElementById("dyUrlInput").value);
+        try {
+            localStorage.setItem(PORTFOLIO_KEY, JSON.stringify(currentData));
+            if (newDyUrl) { DY_URL = newDyUrl; localStorage.setItem(DY_URL_KEY, DY_URL); }
+        } catch (e) { alert("保存失败：浏览器本地存储不可用。"); return; }
+        if (newDyUrl) document.getElementById("dyUrlInput").value = DY_URL;
+        isEditMode = false;
+        document.body.classList.remove("edit-mode-active");
+        toggleEditBtn.innerHTML = "✏️ 编辑模式";
+        toggleEditBtn.classList.remove("saving");
+        document.querySelectorAll('[contenteditable="true"]').forEach(el => el.setAttribute("contenteditable", "false"));
+        alert("✅ 保存成功！");
+    }
+
+    function handleInput(e) {
+        if (!isEditMode) return;
+        const el = e.target, key = el.getAttribute('data-i18n'), dict = i18n[currentLang];
+        if (key && dict && Object.prototype.hasOwnProperty.call(dict, key)) dict[key] = el.innerText;
+    }
+    document.querySelectorAll('[contenteditable]').forEach(el => el.addEventListener('input', handleInput));
+    toggleEditBtn.addEventListener('click', () => {
+        if (isEditMode) saveAndDisableEditMode();
+        else openPwdDialog();
+    });
+
+    function getIntroText(type){ return (i18n[currentLang] || i18n[DEFAULT_LANG])["intro_" + type] || "欢迎来到我的网页"; }
+    function renderI18n(lang, force = false) {
+        const dict = i18n[lang] || i18n[DEFAULT_LANG];
+        document.documentElement.lang = (lang === "zh") ? "zh-CN" : lang;
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+            const key = el.getAttribute("data-i18n");
+            if (!force && isEditMode && el.getAttribute("contenteditable") === "true") return;
+            if (dict[key] !== undefined) el.innerText = dict[key];
+        });
+    }
+    function typeIntro(fast = false) {
+        clearInterval(introTimer); introIndex = 0; introText = getIntroText(currentType); introTextEl.innerHTML = "";
+        const speed = fast ? 20 : 100;
+        introTimer = setInterval(() => {
+            introIndex++; introTextEl.innerHTML = introText.substring(0, introIndex) + "<span class='cursor'></span>";
+            if (introIndex >= introText.length) { clearInterval(introTimer); introTextEl.innerHTML = introText; }
+        }, speed);
+    }
+
+    langBtns.forEach(btn => btn.addEventListener("click", () => {
+        langBtns.forEach(b => b.classList.remove("active")); btn.classList.add("active");
+        currentLang = btn.dataset.lang; renderI18n(currentLang, isEditMode);
+        if (document.getElementById("home").classList.contains("active")) typeIntro();
+    }));
+
+    tabBtns.forEach(btn => btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.classList.remove("active")); btn.classList.add("active");
+        pages.forEach(p => p.classList.remove("active"));
+        currentType = btn.dataset.type; document.getElementById(btn.dataset.target).classList.add("active");
+        if (btn.dataset.target === "proj") { showIndexView(); }
+        window.scrollTo(0, 0);
+    }));
+
+    document.querySelectorAll(".back-home").forEach(btn => btn.onclick = function(){
+        pages.forEach(p => p.classList.remove("active")); tabBtns.forEach(b => b.classList.remove("active"));
+        currentType = "info"; document.getElementById("home").classList.add("active"); typeIntro(); window.scrollTo(0, 0);
+    });
+
+    document.getElementById("dyGoBtn").onclick = function(){
+        const url = normalizeUrl(DY_URL);
+        if (!url) { alert("还没有填写抖音主页链接：请点右上角「编辑模式」填写。"); return; }
+        window.open(url, "_blank", "noopener");
+    };
+
+    // ==================== 4. 个人项目（分类 + 算法 + 附件） ====================
+    const indexView = document.getElementById("indexView");
+    const projDetailView = document.getElementById("projDetailView");
+    const indexListBox = document.getElementById("indexListBox");
+    const projSearch = document.getElementById("projSearch");
+    const addFolderBtn = document.getElementById("addFolderBtn");
+    const addItemBtn = document.getElementById("addItemBtn");
+    const backListBtn = document.getElementById("backListBtn");
+    const projDetailTitle = document.getElementById("projDetailTitle");
+    const codeTextarea = document.getElementById("codeTextarea");
+    const delProjBtn = document.getElementById("delProjBtn");
+
+    const paramPanel = document.getElementById("paramPanel");
+    const paramBox = document.getElementById("paramBox");
+    const generateBtn = document.getElementById("generateBtn");
+    const reRunBtn = document.getElementById("reRunBtn");
+
+    const deepseekKeyInput = document.getElementById("deepseekKeyInput");
+    const saveKeyBtn = document.getElementById("saveKeyBtn");
+    const visualizerFrame = document.getElementById("visualizerFrame");
+    const resultPlaceholder = document.getElementById("resultPlaceholder");
+
+    const cCodeContainer = document.getElementById("cCodeContainer");
+    const cCodeScroll = document.getElementById("cCodeScroll");
+    const codeZoomOverlay = document.getElementById("codeZoomOverlay");
+    const codeZoomBody = document.getElementById("codeZoomBody");
+    const zoomFrame = document.getElementById("zoomFrame");
+    const copyCBtn = document.getElementById("copyCBtn");
+    const zoomCBtn = document.getElementById("zoomCBtn");
+    const closeZoomBtn = document.getElementById("closeZoomBtn");
+    const zoomPrevBtn = document.getElementById("zoomPrevBtn");
+    const zoomPlayBtn = document.getElementById("zoomPlayBtn");
+    const zoomNextBtn = document.getElementById("zoomNextBtn");
+
+    // ---------- 4.1 工具区 ----------
+    let isProcessing = false;
+    let saveTimer = null;
+
+    function makeId() { return (window.crypto && typeof window.crypto.randomUUID === "function") ? window.crypto.randomUUID() : "id_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8); }
+    
+    function getDefaultFolders() {
+        return [{ id: 'folder_default', name: '算法生产可视化类', algos: [], files: [] }];
+    }
+
+    function readStoredFolders() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+                const list = JSON.parse(raw);
+                if (Array.isArray(list) && list.length > 0) return sanitizeFolders(list);
+            }
+            return getDefaultFolders();
+        } catch (e) { console.warn("本地数据读取失败", e); return getDefaultFolders(); }
+    }
+
+    function sanitizeFolders(list) {
+        return list.map(f => ({
+            id: String(f.id || makeId()),
+            name: String(f.name || "未命名分类"),
+            algos: Array.isArray(f.algos) ? f.algos.map(a => ({
+                id: String(a.id || makeId()),
+                title: String(a.title || "未命名算法"),
+                content: String(a.content || ""),
+                cCode: typeof a.cCode === "string" ? a.cCode : "",
+                htmlCode: typeof a.htmlCode === "string" ? a.htmlCode : ""
+            })) : [],
+            files: Array.isArray(f.files) ? f.files.map(x => ({
+                id: String(x.id || makeId()),
+                name: String(x.name || "未命名文件"),
+                data: String(x.data || "")
+            })) : []
+        }));
+    }
+
+    function saveFoldersData(silent = false) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(folders)); return true; } 
+        catch (e) {
+            console.warn("保存失败：", e);
+            if (!silent) alert("保存失败：本地存储空间不足，可能是图片过大，可以删除部分大图再试。");
+            return false;
+        }
+    }
+
+    function scheduleSave() { clearTimeout(saveTimer); saveTimer = setTimeout(() => saveFoldersData(true), 400); }
+    function normalizeUrl(u) { let s = String(u == null ? "" : u).trim(); if (!s) return ""; if (!/^https?:/i.test(s)) s = "https://" + s; return s; }
+    function stripFence(s) { let t = String(s == null ? "" : s).trim(); if (t.slice(0, 3) === "```") t = t.replace(/^```[a-zA-Z]*/, "").trim(); if (t.slice(-3) === "```") t = t.slice(0, -3).trim(); return t; }
+    function extractJson(text) {
+        let s = String(text == null ? "" : text).trim();
+        if (s.slice(0, 3) === "```") s = s.replace(/^```[a-zA-Z]*/, "").trim();
+        if (s.slice(-3) === "```") s = s.slice(0, -3).trim();
+        const start = s.indexOf("{"), end = s.lastIndexOf("}");
+        if (start === -1 || end <= start) throw new Error("模型返回内容里没有找到 JSON 对象");
+        return JSON.parse(s.slice(start, end + 1));
+    }
+
+    function setBusy(busy) {
+        generateBtn.disabled = busy; reRunBtn.disabled = busy;
+        generateBtn.textContent = busy ? "⏳ 正在生成，请稍候..." : "🚀 一键生成C代码并运行动画";
+    }
+
+    function showError(msg) {
+        visualizerFrame.style.display = "none"; resultPlaceholder.style.display = "flex"; resultPlaceholder.innerHTML = "";
+        const box = document.createElement("div"); box.className = "thinking-wrap";
+        const icon = document.createElement("div"); icon.textContent = "⚠️"; icon.style.fontSize = "26px";
+        const txt = document.createElement("div"); txt.className = "thinking-text"; txt.textContent = msg;
+        box.append(icon, txt); resultPlaceholder.appendChild(box);
+    }
+
+    function showThinking() {
+        visualizerFrame.style.display = "none"; resultPlaceholder.style.display = "flex";
+        resultPlaceholder.innerHTML = `<div class="thinking-wrap"><div><span class="thinking-dot"></span><span class="thinking-dot"></span><span class="thinking-dot"></span></div><div class="thinking-text">小助手正在努力思考...</div></div>`;
+    }
+
+    // ---------- 4.2 视图与渲染逻辑 ----------
+    let currentCCode = "", currentHtmlCode = "", stepLines = [], stepIdx = -1, playTimer = null;
+
+    function buildCodeLines(container, lines) {
+        container.innerHTML = "";
+        lines.forEach((txt, i) => {
+            const div = document.createElement("div"); div.className = "c-line"; div.dataset.idx = i;
+            const ln = document.createElement("span"); ln.className = "c-ln"; ln.textContent = i + 1;
+            const t = document.createElement("span"); t.className = "c-txt"; t.textContent = txt || " ";
+            div.append(ln, t); container.append(div);
+        });
+    }
+
+    function renderCCode(code) {
+        currentCCode = code || ""; stepLines = currentCCode.split("\n"); stepIdx = -1; stopPlay();
+        buildCodeLines(cCodeScroll, stepLines); buildCodeLines(codeZoomBody, stepLines);
+    }
+
+    function highlightLine(idx, scroll = true) {
+        stepIdx = idx;
+        document.querySelectorAll("#cCodeScroll .c-line, #codeZoomBody .c-line").forEach(l => l.classList.remove("active"));
+        if (idx < 0) return;
+        const main = document.querySelector('#cCodeScroll .c-line[data-idx="' + idx + '"]'); if (main) main.classList.add("active");
+        const zoom = document.querySelector('#codeZoomBody .c-line[data-idx="' + idx + '"]'); if (!zoom) return;
+        zoom.classList.add("active");
+        if (!scroll) return;
+        const col = document.querySelector(".zoom-code-col"); if (!col) return;
+        const r = zoom.getBoundingClientRect(), c = col.getBoundingClientRect();
+        col.scrollTop += (r.top - c.top) - (c.height / 2 - r.height / 2);
+    }
+
+    function stopPlay() { if (playTimer) { clearInterval(playTimer); playTimer = null; } zoomPlayBtn.textContent = "▶ 自动播放"; }
+
+    zoomPlayBtn.onclick = () => {
+        if (!stepLines.length) { alert("还没有可播放的代码，请先生成。"); return; }
+        if (playTimer) { stopPlay(); return; }
+        if (stepIdx >= stepLines.length - 1) stepIdx = -1;
+        zoomPlayBtn.textContent = "⏸ 暂停";
+        playTimer = setInterval(() => {
+            stepIdx++; if (stepIdx >= stepLines.length) { stopPlay(); return; }
+            highlightLine(stepIdx);
+        }, PLAY_INTERVAL);
+    };
+    zoomNextBtn.onclick = () => { stopPlay(); if (!stepLines.length) return; if (stepIdx < stepLines.length - 1) highlightLine(stepIdx + 1); };
+    zoomPrevBtn.onclick = () => { stopPlay(); if (stepIdx > 0) highlightLine(stepIdx - 1); };
+
+    function openZoom() {
+        if (!currentCCode.trim()) { alert("还没有生成代码，暂不能放大。"); return; }
+        if (!currentHtmlCode.trim()) { alert("还没有可视化动画，请先点「一键生成」。"); return; }
+        codeZoomOverlay.classList.add("show"); document.body.style.overflow = "hidden";
+        zoomFrame.srcdoc = currentHtmlCode; stepIdx = -1; highlightLine(-1, false);
+        if (stepLines.length) highlightLine(0); stopPlay();
+    }
+    function closeZoom() { codeZoomOverlay.classList.remove("show"); document.body.style.overflow = ""; stopPlay(); }
+
+    zoomCBtn.onclick = openZoom; closeZoomBtn.onclick = closeZoom;
+    codeZoomOverlay.addEventListener("click", (e) => { if (e.target === codeZoomOverlay) closeZoom(); });
+    document.addEventListener("keydown", (e) => {
+        if (!codeZoomOverlay.classList.contains("show")) return;
+        if (e.key === "Escape") { closeZoom(); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); zoomNextBtn.onclick(); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); zoomPrevBtn.onclick(); }
+    });
+    window.addEventListener("message", (e) => {
+        if (e.source !== visualizerFrame.contentWindow && e.source !== zoomFrame.contentWindow) return;
+        const d = e.data; if (!d || d.type !== "highlight") return;
+        const line = Number(d.line); if (!Number.isFinite(line) || !stepLines.length) return;
+        highlightLine(Math.min(Math.max(Math.round(line), 1), stepLines.length) - 1);
+    });
+
+    copyCBtn.onclick = async () => {
+        if (!currentCCode.trim()) { alert("还没有生成 C 代码。"); return; }
+        try { await navigator.clipboard.writeText(currentCCode); alert("✅ C 语言代码已复制到剪贴板！"); }
+        catch (e) { const ta = document.createElement("textarea"); ta.value = currentCCode; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); alert("✅ C 语言代码已复制到剪贴板！"); }
+    };
+
+    saveKeyBtn.onclick = () => {
+        const key = deepseekKeyInput.value.trim();
+        if (!key.startsWith("sk-")) { alert("请输入有效的 DeepSeek API Key（通常以 sk- 开头）"); return; }
+        try { localStorage.setItem(DEEPSEEK_KEY_STORAGE, key); } catch (e) { alert("保存失败：浏览器本地存储不可用。"); return; }
+        alert("✅ 已保存到本机浏览器。");
+    };
+
+    // ---------- 4.3 视图 1：索引页（分类/算法/附件） ----------
+    function switchView(target) {
+        [indexView, projDetailView].forEach(v => v.classList.remove("active"));
+        if (target) target.classList.add("active");
+    }
+
+    function showIndexView() {
+        currentProjId = null;
+        currentFolderId = null;
+        switchView(indexView);
+        renderIndexPage();
+    }
+
+    function renderIndexPage() {
+        indexListBox.innerHTML = "";
+        const kw = (projSearch.value || "").trim().toLowerCase();
+
+        folders.forEach(folder => {
+            // 搜索匹配：如果分类名、下面的算法名、或文件名匹配，则显示
+            const folderMatch = folder.name.toLowerCase().includes(kw);
+            const filteredAlgos = kw && !folderMatch ? folder.algos.filter(a => a.title.toLowerCase().includes(kw)) : folder.algos;
+            const filteredFiles = kw && !folderMatch ? folder.files.filter(f => f.name.toLowerCase().includes(kw)) : folder.files;
+            
+            if (kw && !folderMatch && filteredAlgos.length === 0 && filteredFiles.length === 0) return; // 没匹配到，跳过该分类
+
+            const sec = document.createElement("div"); sec.className = "index-section";
+
+            // 头部
+            const head = document.createElement("div"); head.className = "index-head";
+            head.innerHTML = `<h3>📁 ${folder.name}</h3>`;
+            
+            const headActions = document.createElement("div"); headActions.className = "actions";
+            
+            // 添加文件按钮
+            const fileBtn = document.createElement("button"); fileBtn.className = "proj-btn small ghost"; fileBtn.innerHTML = "📎 添加文件/照片"; fileBtn.onclick = (e) => {
+                e.stopPropagation();
+                const input = document.createElement("input"); input.type = "file"; input.accept = "image/*,.txt,.pdf,.doc,.docx";
+                input.onchange = (evt) => {
+                    const file = evt.target.files[0]; if (!file) return;
+                    if (file.size > 2 * 1024 * 1024) { alert("文件不能超过 2MB，以保证本地存储能放下。"); return; }
+                    const reader = new FileReader();
+                    reader.onload = (re) => {
+                        folder.files.push({ id: makeId(), name: file.name, data: re.target.result });
+                        if (saveFoldersData(true)) renderIndexPage();
+                        else folder.files.pop();
+                    };
+                    reader.readAsDataURL(file);
+                };
+                input.click();
+            };
+            headActions.appendChild(fileBtn);
+
+            // 删除分类按钮
+            const delBtn = document.createElement("button"); delBtn.className = "proj-btn small del"; delBtn.innerHTML = "删除分类"; delBtn.onclick = (e) => {
+                e.stopPropagation();
+                if (confirm(`确定删除分类「${folder.name}」及其下所有算法和文件吗？不可恢复！`)) {
+                    folders = folders.filter(f => f.id !== folder.id);
+                    saveFoldersData(); renderIndexPage();
+                }
+            };
+            headActions.appendChild(delBtn);
+            
+            // 折叠按钮
+            const collapseBtn = document.createElement("button"); collapseBtn.className = "proj-btn small back"; collapseBtn.innerHTML = "收起"; 
+            headActions.appendChild(collapseBtn);
+            head.appendChild(headActions);
+
+            // 主体（算法列表 + 文件网格）
+            const body = document.createElement("div"); body.className = "index-body";
+            
+            // 算法列表
+            if (filteredAlgos.length === 0) {
+                body.innerHTML += `<div class="proj-empty">暂无算法，点击上方「新建算法」添加</div>`;
+            } else {
+                filteredAlgos.forEach(algo => {
+                    const item = document.createElement("div"); item.className = "proj-index-item";
+                    const name = document.createElement("span"); name.className = "proj-index-name"; name.innerHTML = `📄 ${algo.title}`;
+                    name.onclick = () => openProjDetail(algo.id, folder);
+                    
+                    const delA = document.createElement("button"); delA.className = "proj-btn small del"; delA.textContent = "删除";
+                    delA.onclick = (e) => {
+                        e.stopPropagation();
+                        if (confirm("确定删除该算法吗？")) {
+                            folder.algos = folder.algos.filter(x => x.id !== algo.id);
+                            saveFoldersData(); renderIndexPage();
+                        }
+                    };
+                    item.append(name, delA); body.appendChild(item);
+                });
+            }
+
+            // 文件/照片网格
+            if (filteredFiles.length > 0) {
+                const grid = document.createElement("div"); grid.className = "file-grid";
+                filteredFiles.forEach(file => {
+                    const fCard = document.createElement("div"); fCard.className = "file-card";
+                    if (file.data.startsWith("data:image/")) {
+                        const img = document.createElement("img"); img.src = file.data; fCard.appendChild(img);
+                    } else {
+                        const icon = document.createElement("div"); icon.textContent = "📄"; icon.style.fontSize = "24px"; icon.style.marginBottom = "6px"; fCard.appendChild(icon);
+                    }
+                    const fName = document.createElement("div"); fName.className = "file-name"; fName.textContent = file.name; fCard.appendChild(fName);
+                    
+                    // 点击查看
+                    fCard.onclick = () => {
+                        if (file.data.startsWith("data:image/")) {
+                            const win = window.open(""); win.document.write(`<img src="${file.data}" style="max-width:100%; max-height:100vh; display:block; margin:auto;">`);
+                        } else {
+                            const a = document.createElement("a"); a.href = file.data; a.download = file.name; a.click();
+                        }
+                    };
+
+                    // 删除按钮
+                    const delF = document.createElement("button"); delF.className = "file-del"; delF.innerHTML = "✕";
+                    delF.onclick = (e) => {
+                        e.stopPropagation();
+                        if (confirm(`确定删除文件「${file.name}」吗？`)) {
+                            folder.files = folder.files.filter(x => x.id !== file.id);
+                            saveFoldersData(); renderIndexPage();
+                        }
+                    };
+                    fCard.appendChild(delF); grid.appendChild(fCard);
+                });
+                body.appendChild(grid);
+            }
+
+            // 折叠逻辑
+            collapseBtn.onclick = (e) => {
+                e.stopPropagation();
+                body.classList.toggle("collapsed");
+                collapseBtn.textContent = body.classList.contains("collapsed") ? "展开" : "收起";
+            };
+
+            sec.append(head, body);
+            indexListBox.appendChild(sec);
+        });
+
+        if (indexListBox.children.length === 0) {
+            indexListBox.innerHTML = `<div class="proj-empty">没有找到匹配的内容，换个关键词试试。</div>`;
+        }
+    }
+
+    // ---------- 4.4 视图 2：算法详情页 ----------
+    function openProjDetail(projId, folder) {
+        const proj = folder.algos.find(x => x.id === projId);
+        if (!proj) return;
+
+        currentProjId = projId;
+        currentFolderId = folder.id;
+        projDetailTitle.value = proj.title;
+        codeTextarea.value = proj.content || "";
+        paramPanel.style.display = "none";
+
+        stopPlay(); codeZoomOverlay.classList.remove("show"); document.body.style.overflow = ""; zoomFrame.srcdoc = "";
+        currentCCode = proj.cCode || ""; currentHtmlCode = proj.htmlCode || "";
+
+        if (currentCCode) { cCodeContainer.style.display = "block"; renderCCode(currentCCode); }
+        else { cCodeContainer.style.display = "none"; stepLines = []; stepIdx = -1; cCodeScroll.innerHTML = ""; codeZoomBody.innerHTML = ""; }
+
+        if (currentHtmlCode) {
+            resultPlaceholder.style.display = "none"; visualizerFrame.style.display = "block"; visualizerFrame.srcdoc = currentHtmlCode;
+        } else {
+            visualizerFrame.style.display = "none"; visualizerFrame.srcdoc = ""; showThinking();
+        }
+
+        paramSchema = [];
+        switchView(projDetailView);
+    }
+
+    backListBtn.onclick = () => {
+        stopPlay(); codeZoomOverlay.classList.remove("show"); document.body.style.overflow = ""; currentProjId = null; currentFolderId = null;
+        showIndexView();
+    };
+
+    // ---------- 4.5 新建/重命名/删除 ----------
+    addFolderBtn.onclick = () => {
+        const name = prompt("请输入新分类名称：", "新分类");
+        if (!name || !name.trim()) return;
+        folders.push({ id: makeId(), name: name.trim(), algos: [], files: [] });
+        if (!saveFoldersData(true)) folders.pop(); else renderIndexPage();
+    };
+
+    addItemBtn.onclick = () => {
+        // 添加算法时，如果存在分类，加到第一个分类，否则创建一个默认分类
+        if (folders.length === 0) folders.push(getDefaultFolders()[0]);
+        const targetFolder = folders[0];
+        const newId = makeId();
+        targetFolder.algos.push({ id: newId, title: "算法", content: "// 在这里写伪代码", cCode: "", htmlCode: "" });
+        if (saveFoldersData(true)) openProjDetail(newId, targetFolder);
+    };
+
+    projDetailTitle.oninput = () => {
+        if (!currentProjId || !currentFolderId) return;
+        const folder = folders.find(f => f.id === currentFolderId);
+        if (folder) { const p = folder.algos.find(x => x.id === currentProjId); if (p) { p.title = projDetailTitle.value; scheduleSave(); } }
+    };
+    codeTextarea.oninput = () => {
+        if (!currentProjId || !currentFolderId) return;
+        const folder = folders.find(f => f.id === currentFolderId);
+        if (folder) { const p = folder.algos.find(x => x.id === currentProjId); if (p) { p.content = codeTextarea.value; scheduleSave(); } }
+    };
+    delProjBtn.onclick = () => {
+        if (!currentProjId || !currentFolderId) return;
+        if (!confirm("确定删除该算法吗？不可恢复！")) return;
+        const folder = folders.find(f => f.id === currentFolderId);
+        if (folder) folder.algos = folder.algos.filter(x => x.id !== currentProjId);
+        saveFoldersData(); currentProjId = null; currentFolderId = null; showIndexView();
+    };
+
+    projSearch.oninput = () => {
+        if (currentProjId) { currentProjId = null; currentFolderId = null; switchView(indexView); }
+        renderIndexPage();
+    };
+
+    // ---------- 4.6 DeepSeek 生成 ----------
+    async function callDeepSeek(messages) {
+        const apiKey = localStorage.getItem(DEEPSEEK_KEY_STORAGE);
+        if (!apiKey) { alert("请先在上方输入并保存 DeepSeek API Key！"); return null; }
+        try {
+            const resp = await fetch(API_URL, { method: "POST", headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" }, body: JSON.stringify({ model: "deepseek-chat", messages: messages, temperature: 0.1 }) });
+            const raw = await resp.text(); let json = null;
+            try { json = JSON.parse(raw); } catch (e) { }
+            const apiMsg = json && json.error && json.error.message;
+            if (!resp.ok || apiMsg) { alert("API 请求失败：" + (apiMsg || raw.slice(0, 200))); return null; }
+            const content = json && json.choices && json.choices[0] && json.choices[0].message && json.choices[0].message.content;
+            return content || (alert("API 返回内容为空。"), null);
+        } catch (e) { alert("请求失败：" + e.message); return null; }
+    }
+
+    async function processAlgorithm(inputsObj = null) {
+        if (isProcessing || !currentProjId) return;
+        const code = codeTextarea.value.trim();
+        if (!code) { alert("请先输入伪代码"); return; }
+
+        isProcessing = true; setBusy(true); showThinking(); cCodeContainer.style.display = "none";
+        let paramPrompt = !inputsObj ? `1. 首先分析算法所需的输入参数，输出严格的 JSON 格式，例如 [{"name":"arr","desc":"数组","type":"array"}]。` : `1. 已提供参数：${JSON.stringify(inputsObj)}。`;
+        const prompt = `你是一个精通算法、C语言和前端可视化的专家。请根据以下伪代码完成任务：\n【伪代码】：\n${code}\n【任务要求】：\n${paramPrompt}\n2. 将该伪代码转换为标准的、可编译的 C 语言代码。要求包含完整的 include 和 main 函数，并对关键步骤添加中文注释；cCode 的行号要与下面 htmlCode 每个步骤标注的行号一一对应。\n3. 生成一个用于直观展示该算法运行过程的**单文件 HTML**（包含 HTML+CSS+原生JS）。要求有“上一步”、“下一步”、“自动播放”按钮，使用内联样式配色清爽，如果参数提供，请使用该参数初始化动画。\n4. 【行号联动】每推进一步（上一步/下一步/自动播放）都调用 window.parent.postMessage({type:"highlight", line: 行号}, "*")，line 为该步骤当前执行到的 cCode 行号（从 1 开始的整数），页面初始化时也发送一次起始行号。\n【输出格式要求】：严格输出一个 JSON 对象：\n{\n  "params": [{"name":"参数名","desc":"说明","type":"类型"}],\n  "cCode": "C代码字符串",\n  "htmlCode": "HTML代码字符串"\n}`;
+
+        try {
+            const res = await callDeepSeek([{role:"user", content: prompt}]);
+            if (!res) { showError("生成失败：API 没有返回内容。"); return; }
+            const data = extractJson(res);
+
+            if (!inputsObj && Array.isArray(data.params) && data.params.length > 0) {
+                paramSchema = data.params; paramBox.innerHTML = "";
+                paramSchema.forEach(item => {
+                    const p = item || {}; const div = document.createElement("div"); div.className = "proj-param-item";
+                    const label = document.createElement("label"); label.textContent = (p.name || "参数") + "：" + (p.desc || "") + "（" + (p.type || "string") + "）";
+                    const input = document.createElement("input"); input.dataset.name = String(p.name || ""); input.placeholder = "输入值";
+                    div.append(label, input); paramBox.appendChild(div);
+                });
+                paramPanel.style.display = "block";
+            }
+
+            const hasC = typeof data.cCode === "string" && data.cCode.trim() !== "";
+            if (hasC) { currentCCode = data.cCode; cCodeContainer.style.display = "block"; renderCCode(currentCCode); } 
+            else { currentCCode = ""; stepLines = []; stepIdx = -1; cCodeScroll.innerHTML = ""; codeZoomBody.innerHTML = ""; cCodeContainer.style.display = "none"; }
+
+            const hasHtml = typeof data.htmlCode === "string" && data.htmlCode.trim() !== "";
+            if (hasHtml) { currentHtmlCode = stripFence(data.htmlCode); resultPlaceholder.style.display = "none"; visualizerFrame.style.display = "block"; visualizerFrame.srcdoc = currentHtmlCode; } 
+            else { currentHtmlCode = ""; visualizerFrame.style.display = "none"; visualizerFrame.srcdoc = ""; showError("AI 没有返回可视化动画，可以再点一次「一键生成」重试。"); }
+
+            const folder = folders.find(f => f.id === currentFolderId);
+            const proj = folder && folder.algos.find(x => x.id === currentProjId);
+            if (proj) {
+                if (hasC) proj.cCode = currentCCode; else delete proj.cCode;
+                if (hasHtml) proj.htmlCode = currentHtmlCode; else delete proj.htmlCode;
+                if (!saveFoldersData(true)) alert("⚠️ 生成成功，但内容太大，浏览器本地存储写不下，刷新后需要重新生成。");
+            }
+        } catch (e) {
+            console.error("生成失败", e); showError(e instanceof SyntaxError ? "AI 返回的 JSON 格式不合法，解析失败，请再点一次「一键生成」。" : "生成失败：" + e.message);
+        } finally { isProcessing = false; setBusy(false); }
+    }
+
+    generateBtn.onclick = () => processAlgorithm(null);
+    reRunBtn.onclick = () => { const inputs = {}; document.querySelectorAll("#paramBox input").forEach(inp=>{ inputs[inp.dataset.name] = inp.value.trim(); }); processAlgorithm(inputs); };
+
+    // ==================== 初始化 ====================
+    window.addEventListener("load", () => {
+        loadSavedData();
+        renderI18n("zh");
+        currentType = "info";
+        typeIntro();
+        document.getElementById("home").classList.add("active");
+        showIndexView();
+    });
+</script>
+
+<script>
+/* ============ 动态背景：粒子网络 + 鼠标视差 ============ */
+(function () {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var canvas = document.getElementById("bgCanvas");
+    if (!canvas) return;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    var w = 0, h = 0, dpr = 1, nodes = [], raf = null;
+    function resize() {
+        w = window.innerWidth; h = window.innerHeight; dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.floor(w * dpr)); canvas.height = Math.max(1, Math.floor(h * dpr));
+        canvas.style.width = w + "px"; canvas.style.height = h + "px"; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var n = w < 700 ? 26 : 58; nodes = [];
+        for (var i = 0; i < n; i++) {
+            nodes.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.16, vy: (Math.random() - 0.5) * 0.16, r: Math.random() * 1.5 + 0.6 });
+        }
+    }
+    function draw() {
+        ctx.clearRect(0, 0, w, h);
+        var i, j, a, b, dx, dy, d2;
+        for (i = 0; i < nodes.length; i++) {
+            a = nodes[i]; a.x += a.vx; a.y += a.vy;
+            if (a.x < -20) a.x = w + 20; if (a.x > w + 20) a.x = -20;
+            if (a.y < -20) a.y = h + 20; if (a.y > h + 20) a.y = -20;
+            for (j = i + 1; j < nodes.length; j++) {
+                b = nodes[j]; dx = a.x - b.x; dy = a.y - b.y; d2 = dx * dx + dy * dy;
+                if (d2 < 20000) {
+                    ctx.strokeStyle = "rgba(120,200,255," + ((1 - d2 / 20000) * 0.15).toFixed(3) + ")";
+                    ctx.lineWidth = 0.7; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+                }
+            }
+        }
+        for (i = 0; i < nodes.length; i++) { a = nodes[i]; ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fillStyle = "rgba(150,215,255,0.5)"; ctx.fill(); }
+        raf = requestAnimationFrame(draw);
+    }
+    function start() { if (raf === null && !reduce) raf = requestAnimationFrame(draw); }
+    function stop() { if (raf !== null) { cancelAnimationFrame(raf); raf = null; } }
+    resize(); if (reduce) { draw(); stop(); } else { start(); }
+    var resizeTimer = null;
+    window.addEventListener("resize", function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(function () { resize(); if (reduce) { draw(); stop(); } }, 160); });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else start(); });
+    if (!reduce) {
+        var layer = document.querySelector(".bg-parallax"), tx = 0, ty = 0, cx = 0, cy = 0, ticking = false;
+        function apply() {
+            cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
+            if (layer) layer.style.transform = "translate3d(" + cx.toFixed(2) + "px," + cy.toFixed(2) + "px,0)";
+            if (Math.abs(tx - cx) > 0.15 || Math.abs(ty - cy) > 0.15) requestAnimationFrame(apply); else ticking = false;
+        }
+        window.addEventListener("mousemove", function (e) {
+            tx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 16;
+            ty = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 11;
+            if (!ticking) { ticking = true; requestAnimationFrame(apply); }
+        });
+    }
+})();
+</script>
+
+</body>
+</html>
